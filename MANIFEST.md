@@ -1,18 +1,18 @@
 # Skill manifest
 
-Updated 2026-09-20. `manifest.json` records source paths and provenance.
+Updated 2026-11-28. `manifest.json` records source paths and provenance.
 
 | Group | Skills |
 |---|---|
 | agent-workflow | 10 |
 | build-test-release | 9 |
 | coding | 19 |
-| media | 7 |
+| media | 9 |
 | operations | 5 |
 | product-ux | 7 |
 | research-data | 2 |
 | writing | 7 |
-| **total** | **66** |
+| **total** | **68** |
 
 ## Skills
 
@@ -63,6 +63,8 @@ Updated 2026-09-20. `manifest.json` records source paths and provenance.
 | `narration-vocab-audit` | media | 2 |
 | `speaker-style-setup` | media | 3 |
 | `ui-capture-cdp` | media | 5 |
+| `game-trailer-marketing` | media | 1 |
+| `posting-indie-games` | media | 1 |
 | `eye` | operations | 3 |
 | `file-transfer` | operations | 2 |
 | `setup-pstack` | operations | 1 |

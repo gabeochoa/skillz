@@ -49,14 +49,14 @@ the installed library, so there is no second skill list to maintain by hand.
 
 ## Collection
 
-The collection contains 66 skills across eight categories:
+The collection contains 68 skills across eight categories:
 
 | Category | Skills |
 |---|---:|
 | agent-workflow | 10 |
 | build-test-release | 9 |
 | coding | 19 |
-| media | 7 |
+| media | 9 |
 | operations | 5 |
 | product-ux | 7 |
 | research-data | 2 |

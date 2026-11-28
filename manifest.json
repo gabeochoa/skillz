@@ -4,12 +4,12 @@
   "layout": "skills/<group>/<skill>/ for every tracked entry; no flat entries. An optional untracked overlay mirrors the same shape under .local/skills/<skill>/ and merges over the tracked tree at install time. See OVERLAY.md.",
   "generated_from_host": "workstation-c",
   "counts": {
-    "tracked_skills": 66,
+    "tracked_skills": 68,
     "by_group": {
       "agent-workflow": 10,
       "build-test-release": 9,
       "coding": 19,
-      "media": 7,
+      "media": 9,
       "operations": 5,
       "product-ux": 7,
       "research-data": 2,
@@ -182,7 +182,7 @@
       "layout": "grouped",
       "files": 1,
       "bytes": 11522,
-      "description": "Layered technical-writing standard: Diátaxis structure, Google developer style sentences, STE instruction rules, Global English syntax. Use for /technical-writing or when writing or reviewing docs, RFCs, readmes, PR descriptions, or commit messages.",
+      "description": "Layered technical-writing standard: Di\u00e1taxis structure, Google developer style sentences, STE instruction rules, Global English syntax. Use for /technical-writing or when writing or reviewing docs, RFCs, readmes, PR descriptions, or commit messages.",
       "tags": [
         "writing"
       ],
@@ -981,7 +981,7 @@
       "layout": "grouped",
       "files": 4,
       "bytes": 14884,
-      "description": "Generate a project-local verification skill that drives your app the way a user does — any language, framework, or platform. Use for /create-verification-skill, \\\"make a control skill for this repo\\\", or when a project has no scripted way to prove UI/CLI/service behavior.",
+      "description": "Generate a project-local verification skill that drives your app the way a user does \u2014 any language, framework, or platform. Use for /create-verification-skill, \\\"make a control skill for this repo\\\", or when a project has no scripted way to prove UI/CLI/service behavior.",
       "tags": [
         "build-test-release",
         "multi-file"
@@ -1815,7 +1815,7 @@
       "layout": "grouped",
       "files": 4,
       "bytes": 30026,
-      "description": "This skill is for interface design — dashboards, admin panels, apps, tools, and interactive products. NOT for marketing design (landing pages, marketing sites, campaigns).",
+      "description": "This skill is for interface design \u2014 dashboards, admin panels, apps, tools, and interactive products. NOT for marketing design (landing pages, marketing sites, campaigns).",
       "tags": [
         "product-ux"
       ],
@@ -2184,7 +2184,7 @@
       "status": "seeded",
       "group": "writing",
       "layout": "grouped",
-      "description": "Cut interface copy that shouldn't exist — captions that restate a label, hints that pre-empt a worry the user never had, warnings that are scar tissue from a fixed bug. Use when writing or reviewing any user-facing string (labels, hints, empty states, toasts, confirmations, button text), or when asked to clean up / tighten copy.",
+      "description": "Cut interface copy that shouldn't exist \u2014 captions that restate a label, hints that pre-empt a worry the user never had, warnings that are scar tissue from a fixed bug. Use when writing or reviewing any user-facing string (labels, hints, empty states, toasts, confirmations, button text), or when asked to clean up / tighten copy.",
       "tags": [
         "writing"
       ],
@@ -2222,6 +2222,40 @@
         "verbatim_copy": false,
         "sanitized": false
       }
+    },
+    {
+      "slug": "game-trailer-marketing",
+      "source_path": "skills/media/game-trailer-marketing",
+      "installed_paths": [
+        "~/.claude/skills/game-trailer-marketing"
+      ],
+      "last_verified": "2026-11-28T00:00:00Z",
+      "status": "seeded",
+      "note": "Added 2026-11-28: original synthesis from GDC Vault talks (Derek Lieu, Chris Zukowski, Dana Trebella, Emily Suntrell, Alex Van Lepp, Mike Rose, Kert Gartner, Victoria Tran, and others); source talk IDs in the skill file. Authored by the owner, uploaded as SKILL.md.",
+      "group": "media",
+      "layout": "grouped",
+      "files": 1,
+      "bytes": 20975,
+      "description": ">",
+      "origin": "authored_here",
+      "classification": "generic"
+    },
+    {
+      "slug": "posting-indie-games",
+      "source_path": "skills/media/posting-indie-games",
+      "installed_paths": [
+        "~/.claude/skills/posting-indie-games"
+      ],
+      "last_verified": "2026-11-28T00:00:00Z",
+      "status": "seeded",
+      "note": "Added 2026-11-28: short-form posting rules for indie games (MP4 masters, 9:16/16:9, hooks, hashtags per platform, linking, cadence), distilled from web research on 2026-11-28 plus the cartography-game duck clip edit. Complements game-trailer-marketing, which covers trailers/Steam/festivals.",
+      "group": "media",
+      "layout": "grouped",
+      "files": 1,
+      "bytes": 10782,
+      "description": ">",
+      "origin": "authored_here",
+      "classification": "generic"
     }
   ],
   "conflicts": [],
