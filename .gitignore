@@ -6,7 +6,9 @@ backups/
 /tmp-*
 
 # Agent tooling state written into the repo directory by a session that runs
-# here. Never repo content: this repo's own skills live under skills/.
+# here. Never repo content: this repo's own skills live in the top-level
+# group folders (agents/, coding/, design/, games/, principles/,
+# verification/, video/, writing/).
 /.claude/
 
 # Generated, re-creatable reports (not the authored INVENTORY.md)

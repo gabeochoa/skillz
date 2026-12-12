@@ -4,16 +4,18 @@
 # whatever is currently there (if different), then move the staged copy in.
 #
 # Usage:
-#   bin/install.sh                    # install every skill under skills/
+#   bin/install.sh                    # install every skill in the group folders
 #   bin/install.sh --only slug1,slug2
 #   bin/install.sh --with-overlay     # also merge .local/skills over the tracked tree
 #   bin/install.sh --dry-run          # print what would happen, change nothing
 #   bin/install.sh --dest ~/.codex/skills  # choose another installation directory
 #   HOME=/tmp/scratch bin/install.sh  # install into a scratch HOME (testing)
 #
-# Layout: a skill is any directory holding a SKILL.md, flat (skills/<slug>/) or
-# grouped (skills/<group>/<slug>/). Both install to $DEST_ROOT/<slug>; the group
-# directory categorizes the source tree only and is not part of the installed name.
+# Layout: skills live in group folders at the repo top level
+# (<group>/<slug>/SKILL.md, e.g. agents/arena/). Each installs to
+# $DEST_ROOT/<slug>; the group directory categorizes the source tree only and
+# is not part of the installed name. Infrastructure directories at the top
+# level (bin/, index/, licenses/, backups/) are never scanned for skills.
 #
 # Overlay: .local/skills/<slug>/ is an optional, untracked, machine-local
 # layer. With --with-overlay its files are merged over the tracked skill of the
@@ -23,7 +25,7 @@
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-SKILLS_SRC="$REPO_ROOT/skills"
+INFRA_DIRS=" bin index licenses backups "
 OVERLAY_SRC="$REPO_ROOT/.local/skills"
 DEST_ROOT="${HOME}/.claude/skills"
 BACKUP_ROOT="$REPO_ROOT/backups"
@@ -48,7 +50,7 @@ while [ $# -gt 0 ]; do
   esac
 done
 
-[ -d "$SKILLS_SRC" ] || { echo "no skills/ dir found at $SKILLS_SRC" >&2; exit 1; }
+[ -f "$REPO_ROOT/manifest.json" ] || { echo "no manifest.json found at $REPO_ROOT (wrong repo root?)" >&2; exit 1; }
 
 if [ "$WITH_OVERLAY" -eq 1 ] && [ ! -d "$OVERLAY_SRC" ]; then
   echo "--with-overlay given but no overlay at $OVERLAY_SRC" >&2
@@ -60,14 +62,24 @@ installed=0
 skipped=0
 overlaid=0
 
-TMPDIR_WORK="$(mktemp -d -t skillz-install)"
+TMPDIR_WORK="$(mktemp -d -t skillz-install.XXXXXXXX)"
 SKILL_LIST="$TMPDIR_WORK/skills.txt"
 trap 'rm -rf "$TMPDIR_WORK"' EXIT
 
 # slug<TAB>tracked_dir_or_-<TAB>overlay_dir_or_-
-find "$SKILLS_SRC" -mindepth 1 -maxdepth 2 -type d -exec test -f '{}/SKILL.md' ';' -print \
-  | sort | while read -r d; do printf '%s\t%s\n' "$(basename "$d")" "$d"; done \
+# Group folders are the non-infrastructure directories at the repo top level.
+# The */ glob never matches dot-directories, so .local/, .git/, and .claude/
+# are excluded structurally, not by list.
+for group_dir in "$REPO_ROOT"/*/; do
+  group="$(basename "$group_dir")"
+  case "$INFRA_DIRS" in *" $group "*) continue ;; esac
+  find "$group_dir" -mindepth 1 -maxdepth 1 -type d -exec test -f '{}/SKILL.md' ';' -print
+done | sort | while read -r d; do printf '%s\t%s\n' "$(basename "$d")" "$d"; done \
   > "$TMPDIR_WORK/tracked.tsv"
+
+[ -s "$TMPDIR_WORK/tracked.tsv" ] || { echo "no skills found under $REPO_ROOT (expected <group>/<slug>/SKILL.md)" >&2; exit 1; }
+dup_slugs="$(cut -f1 "$TMPDIR_WORK/tracked.tsv" | sort | uniq -d)"
+[ -z "$dup_slugs" ] || { echo "duplicate skill slug(s) across groups: $dup_slugs" >&2; exit 1; }
 
 : > "$SKILL_LIST"
 while IFS=$'\t' read -r slug dir; do

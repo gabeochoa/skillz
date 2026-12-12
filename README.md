@@ -1,8 +1,8 @@
 # skillz
 
-Personal and vendored agent skills. The source of truth is `dotfiles/skillz/`,
-a regular folder in the private dotfiles repository; this tree is mirrored to
-the standalone `skillz` repository for sharing.
+Personal and vendored agent skills, maintained in `dotfiles/skillz/`.
+This is a regular folder in the dotfiles repository, with no separate Git
+repository or submodule to initialize.
 
 ## Install
 
@@ -43,34 +43,45 @@ python3 bin/install_index.py
 ```
 
 Add `--dry-run` to preview either installer. Matching directories are skipped
-using direct comparisons. Edit source files under `skills/`, then reinstall.
+using direct comparisons. Edit source files under the top-level group
+folders (`agents/`, `coding/`, `design/`, `games/`, `principles/`,
+`verification/`, `video/`, `writing/`), then reinstall.
 The index instructions live in `index/SKILL.md`; its catalog is generated from
 the installed library, so there is no second skill list to maintain by hand.
 
 ## Collection
 
-The collection contains 68 skills across eight categories:
+The collection contains 100 skills across nine categories:
 
 | Category | Skills |
 |---|---:|
-| agent-workflow | 10 |
-| build-test-release | 9 |
-| coding | 19 |
-| media | 9 |
-| operations | 5 |
-| product-ux | 7 |
-| research-data | 2 |
-| writing | 7 |
+| agents | 12 |
+| ai-series | 8 |
+| coding | 13 |
+| design | 8 |
+| games | 14 |
+| principles | 21 |
+| verification | 6 |
+| video | 9 |
+| writing | 9 |
 
-Recent additions include `design-taste-quiz`, `ui-screenshot-review`, `fun-loop`,
-`clean-copy`, and `afterhours-save-load`. The collection also retains the twelve
+Recent additions include the six vendored ponytail skills, the real-time 3D
+game set (`3d-lookdev-loop`,
+`realtime-3d-lighting`, `procedural-3d-surfaces`, `3d-model-pipeline`,
+`3d-terrain-and-shores`, `realtime-foliage-impostors`, each with
+pure-Python checker scripts and negative-control tests),
+`design-taste-quiz`, `ui-screenshot-review`, `fun-loop`,
+`clean-copy`, `afterhours-save-load`, `suckless`, and
+`software-you-can-love`. The collection also retains the twelve
 earlier imports for interface design, layout checks, file transfer, skill
 evaluation, and video production.
 
 [MANIFEST.md](MANIFEST.md) lists every skill. [manifest.json](manifest.json)
-records source paths and provenance. The separate ponytail variants
-remain outside this collection; the portable
-`ponytail-lazy-coding` skill is included.
+records source paths and provenance. The six ponytail skills are vendored from
+DietrichGebert/ponytail at a pinned upstream commit (v5.3.3), replacing the
+earlier condensed `ponytail-lazy-coding` skill and the marketplace plugin
+installation; three carry small recorded modifications for the hookless
+install (see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
 
 ## Verify and update
 

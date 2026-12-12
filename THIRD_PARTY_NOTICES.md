@@ -1,6 +1,6 @@
 # Third-party notices
 
-Most of `skills/` is vendored rather than authored here. This file records where
+Most of the collection is vendored rather than authored here. This file records where
 each piece came from, which files it covers, and what is known about its licence.
 
 Nothing below is a guess. Every licence claim names the artifact it was read
@@ -12,20 +12,42 @@ says what is left to decide.
 | Origin | Files covered | Licence | Proven from |
 |---|---|---|---|
 | pstack (`cursor/plugins`) | 44 skills | MIT, © 2026 Lauren Tan | `pstack/LICENSE` at a pinned commit, read from a local clone and re-read from the GitHub API |
-| ponytail | `skills/coding/ponytail-lazy-coding/` | MIT, © 2026 DietrichGebert | upstream `LICENSE` file, read from two independent local copies |
-| tropes.fyi taxonomy | part of `skills/writing/gabe-writing/references/ai-tells.md` | no terms published | the public site, checked this pass |
-| repo owner | `skills/writing/gabe-writing/`, `skills/writing/in-my-voice/`, `skills/product-ux/customer-obsession/`, `skills/coding/value-oriented-programming/`, `skills/product-ux/interface-design/`, `skills/build-test-release/layout-qa/`, `skills/operations/eye/`, `skills/operations/file-transfer/`, `skills/operations/skill-evaluator/`, `skills/media/*` (7 skills), all of `bin/`, and the repo's own docs | the owner's own work | authorship |
+| good-css (`vojtaholik/good-css`) | `coding/good-css/` | MIT, © 2026 Vojta Holik | the good-css.com site footer, read 2026-10-07; the repo LICENSE file itself was not read (GitHub unreachable from the import hosts) |
+| humanizer (`blader/humanizer`) | `writing/humanizer/` | MIT, © 2025 Siqi Chen | `LICENSE` file inside the imported skill package (v4.0.0), read 2026-11-25 |
+| ponytail | `coding/ponytail*/` (6 skills) | MIT, © 2026 DietrichGebert | upstream `LICENSE` at pinned commit `ebd8654`, byte-identical to the vendored text |
+| tropes.fyi taxonomy | part of `writing/gabe-writing/references/ai-tells.md` | no terms published | the public site, checked this pass |
+| repo owner | `writing/gabe-writing/`, `writing/in-my-voice/`, `design/customer-obsession/`, `coding/value-oriented-programming/`, `design/interface-design/`, `verification/layout-qa/`, `games/godot-reupload-defense/`, `games/steam-page-critique/`, `games/foliage/`, `coding/sdf-ambient-occlusion/`, `coding/parnas/`, `games/make-more-fun/`, `agents/eye/`, `agents/file-transfer/`, `agents/skill-evaluator/`, `games/3d-lookdev-loop/`, `games/realtime-3d-lighting/`, `games/procedural-3d-surfaces/`, `games/3d-model-pipeline/`, `games/3d-terrain-and-shores/`, `games/realtime-foliage-impostors/`, `video/*` (7 skills), all of `bin/`, and the repo's own docs | the owner's own work | authorship |
 
-The collection contains 66 skills: 44 pstack skills, one ponytail-derived skill,
-20 other authored or derived skills, and one local import. `manifest.json` carries the same facts per skill
+The collection contains 89 skills: 44 pstack skills, six ponytail skills
+(three verbatim at the pinned commit, three with recorded local
+modifications), one good-css-derived skill, one verbatim MIT-vendored skill
+(humanizer), 36 other authored or derived skills, and one local import. `manifest.json` carries the same facts per skill
 under `provenance`, and is the machine-readable version of this file.
 
 ## Afterhours save/load
 
-`skills/coding/afterhours-save-load/` contains original instructions authored
+`games/afterhours-save-load/` contains original instructions authored
 for this collection. The design was informed by the user-provided September 2026
 discussion of save/load reliability by James Tusha and others, and inspection of
 the owner's Afterhours engine. No discussion text or engine source is reproduced.
+
+## Parnas
+
+`coding/parnas/` contains original instructions authored for this
+collection. It distils D. L. Parnas, "On the Criteria To Be Used in
+Decomposing Systems into Modules", Communications of the ACM 15(12),
+December 1972. Ideas are paraphrased and credited; no text of the paper is
+reproduced beyond short phrases and the KWIC example's shape.
+
+## Suckless and Software You Can Love
+
+`design/suckless/` and `design/software-you-can-love/`
+contain original instructions authored for this collection. They paraphrase
+ideas from the suckless.org philosophy page, softwareyoucan.love, Loris Cro's
+essays "Playing the Open Source Game" and "My Software North Star", and five
+Software You Can Love 2022 talks by Mindy Preston, Jeff Fowler, Stevie Hryciw,
+Stephen Gutekanst and Karsten Schmidt. No source text or transcript is
+reproduced beyond short phrases; credit goes to the original authors.
 
 ## pstack
 
@@ -79,25 +101,89 @@ permits modified copies. Each skill's `manifest.json` entry records
 
 ## ponytail
 
-Covers `skills/coding/ponytail-lazy-coding/SKILL.md`, a condensed derivative, not
-a verbatim copy.
+Covers the six skills under `coding/ponytail*/` (`ponytail`,
+`ponytail-audit`, `ponytail-debt`, `ponytail-gain`, `ponytail-help`,
+`ponytail-review`), vendored 2026-12-01. List them with:
 
-- Upstream: `github.com/DietrichGebert/ponytail`
-- Licence: MIT, copyright (c) 2026 DietrichGebert
-- Read from: the `LICENSE` file of a local clone at commit
-  `45f7d2f83fb430a65fd512a98ad7b14d79e06636`, whose `.claude-plugin/plugin.json`
-  reads `4.7.0` and whose `package.json` reads `"license": "MIT"`.
-- Corroborated by: the separately installed marketplace copy of the same plugin
-  on this machine, version `4.8.4` at commit
-  `16f29800fd2681bdf24f3eb4ccffe38be3baec6b`.
-- The `LICENSE` file is byte-identical in both copies and matches
-  `licenses/ponytail-MIT.txt`.
+```bash
+jq -r '.skills[] | select(.provenance.upstream_repo // "" | contains("DietrichGebert/ponytail")) | .slug' manifest.json
+```
 
-The skill body names the upstream project and its licence.
+| Fact | Value |
+|---|---|
+| Upstream repository | `https://github.com/DietrichGebert/ponytail` (public) |
+| Path within it | `skills/<slug>` |
+| Pinned commit | `ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10`, dated 2026-11-22T02:31:58Z |
+| Plugin version at that commit | `5.3.3`, from `.claude-plugin/plugin.json` |
+| Licence | MIT |
+| Copyright | (c) 2026 DietrichGebert |
+| Full text | `licenses/ponytail-MIT.txt` |
+
+How the licence was established:
+
+1. The upstream clone was fetched on 2026-12-01 and `LICENSE` was read
+   directly at the pinned commit `ebd8654`. It diffs byte-identical against
+   `licenses/ponytail-MIT.txt`.
+2. `.claude-plugin/plugin.json` (version `5.3.3`) and `package.json` at the
+   same commit both declare `"license": "MIT"`.
+3. The same `LICENSE` text was previously read from two independent copies:
+   the local v4.7.0 clone at `45f7d2f83fb430a65fd512a98ad7b14d79e06636` and
+   the marketplace v4.8.4 cache at `16f29800fd2681bdf24f3eb4ccffe38be3baec6b`.
+
+MIT requires the copyright notice and permission notice to travel with
+copies and substantial portions, which `licenses/ponytail-MIT.txt` does.
+The core skill also carries `license: MIT` in its frontmatter; the five
+satellite skills carry no licence field upstream.
+
+**Which copies are verbatim.** Three of the six are byte-identical to the
+pinned commit, verified by diff against `git archive` output at the pin:
+`ponytail-review`, `ponytail-audit`, and `ponytail-debt`. Three are
+modified here, because this collection installs skills without the plugin
+hooks the upstream text assumes:
+
+| Skill | Change |
+|---|---|
+| `ponytail` | activation line reworded for a hookless install (stays active once loaded; no auto-activation or persisted level), and the never-cut paragraph gains a sentence keeping project process rules outside laziness |
+| `ponytail-help` | plugin-only sections replaced: Codex invocation names the skill for the index, the Band section is removed, Configure Default Mode drops the hook env-var/config settings, Update describes the skillz re-pin procedure, and level persistence is session-only |
+| `ponytail-gain` | benchmark source line points at the upstream repo URL instead of a `benchmarks/` path that is not vendored here |
+
+MIT permits modified copies. Each skill's `manifest.json` entry records
+`matches_upstream_at_pinned_commit` and, for the three modified skills, the
+`modification` and its reason, so none is mistaken for verbatim. The
+`variants` list records the same three differences.
+
+**The retired derivative.** Until 2026-12-01 this collection instead
+carried `coding/ponytail-lazy-coding`, a condensed derivative of the
+upstream ruleset. It was retired in the vendoring pass. Its two local
+additions needed no fold-in edit: upstream v5.3.3 already carries the
+codebase-reuse ladder rung ("Already in this codebase (a helper, component,
+service, pattern)?") and the root-cause bullet ("grep every caller of the
+function you touch, then fix the root cause once in the shared code"),
+verified in the pinned `skills/ponytail/SKILL.md`. Its process-rules
+sentence was carried into the core skill as the recorded modification
+above, and its review mode is now the separate `ponytail-review` skill.
+
+**Plugin and clone retirement.** The marketplace `ponytail@ponytail` plugin
+was disabled after the skillz install verified, so one copy claims the
+lazy-mode triggers. The standalone `~/p/ponytail` clone (v4.7.0, 294
+commits behind origin) was retired in the same pass. Its three local
+commits — a version-parity test, running the rule-copy drift check under
+`npm test`, and CORRECT process docs — are superseded upstream:
+`scripts/check-versions.js` guards version drift across seven files and
+`.github/workflows/test.yml` runs `scripts/check-rule-copies.js` as a CI
+step, both verified at the pinned commit, so no patches were preserved.
+
+**Re-pinning.** Fetch the upstream repo, copy each `skills/<slug>/SKILL.md`
+over `coding/<slug>/`, re-apply the three recorded modifications, update
+the pinned commit, version, and `matches_upstream_at_pinned_commit` flags
+in `manifest.json`, refresh this section, then run
+`bin/check_manifest_sync.py`, `bin/public_check.py`, and `bin/install.sh`.
+`skills/plugin.json` upstream is a host manifest for skills-directory
+installs and is not vendored; the skillz layout has no place for it.
 
 ## tropes.fyi
 
-`skills/writing/gabe-writing/references/ai-tells.md` uses the public tropes.fyi
+`writing/gabe-writing/references/ai-tells.md` uses the public tropes.fyi
 taxonomy of AI writing tells, restated rather than copied.
 
 Checked this pass: the site publishes no terms. `/terms`, `/about`, and
@@ -108,7 +194,7 @@ is why this is not a blocker.
 
 ## in-my-voice
 
-`skills/writing/in-my-voice/` is the owner's own text. It was written after
+`writing/in-my-voice/` is the owner's own text. It was written after
 reading a same-named skill served by an agent platform's skill loader, whose
 source lives in the employer's monorepo and is therefore proprietary and
 unpublishable. The unsanitized loader body is kept out of the tracked tree, under
@@ -135,7 +221,7 @@ not an unproven fact.
 
 ## value-oriented-programming
 
-`skills/coding/value-oriented-programming/SKILL.md` is the owner's own
+`coding/value-oriented-programming/SKILL.md` is the owner's own
 distillation of two public C++Now talks by Tony Van Eerd, "You Say You Want to
 Write a Function" (Part 1, 2023) and "Return of the Values" (Part V, 2024). The
 talks are attributed in the skill body. It is not part of pstack or any other
@@ -180,7 +266,7 @@ copied; it would become one if any of their text were ever imported.
 
 ## dream-loop
 
-`skills/product-ux/fun-loop/` was written here on 2026-09-08 after reading
+`games/fun-loop/` was written here on 2026-09-08 after reading
 [`achimala/dream-loop`](https://github.com/achimala/dream-loop) (MIT, © 2026 Anshu
 Chimala). No text is copied. An earlier draft carried three clauses close enough to
 the original to need the licence notice; they were rewritten, so nothing here is a
@@ -216,15 +302,88 @@ This record does not grant redistribution rights.
 
 Authored here and covered by whatever licence the repo itself adopts:
 
-- `skills/writing/gabe-writing/`, built on the tropes.fyi taxonomy noted above
-- `skills/writing/in-my-voice/`
-- `skills/product-ux/customer-obsession/`
-- `skills/product-ux/design-taste-quiz/`, `skills/product-ux/ui-screenshot-review/`,
-  and `skills/product-ux/fun-loop/`
-- `skills/coding/value-oriented-programming/`
+- `writing/gabe-writing/`, built on the tropes.fyi taxonomy noted above
+- `writing/in-my-voice/`
+- `design/customer-obsession/`
+- `design/design-taste-quiz/`, `design/ui-screenshot-review/`,
+  and `games/fun-loop/`
+- `coding/value-oriented-programming/`
 - `bin/` in full, including `public_check.py`, `install.sh`, and the tests
 - `README.md`, `CONTRIBUTING.md`, `MANIFEST.md`, `INVENTORY.md`, `CONFLICTS.md`,
   `OVERLAY.md`, `LICENSE_DECISION.md`, this file, and `PUSH_BLOCKED.md`
 
-This repo is MIT licensed (`LICENSE`, 2026-09-22). Before that choice, that work was
+This repo carries no `LICENSE` file. Until the owner chooses one, that work is
 all rights reserved by default. See `LICENSE_DECISION.md`.
+
+## good-css
+
+`coding/good-css/` restructures the content of https://good-css.com
+(source repo github.com/vojtaholik/good-css) into one `SKILL.md` index plus one
+reference file per category. Entry text, code samples and the per-entry credits
+are copied from the site; the workflow and "lessons from applying it" sections
+in `SKILL.md` are written here. The site footer states "MIT License" and
+"© 2026 Vojta Holik". The upstream `LICENSE` file has not been read: the
+import hosts could not reach GitHub. Read it before any public push and record
+it here.
+
+## Humanizer
+
+`writing/humanizer/` is the upstream skill package from
+`github.com/blader/humanizer` (MIT, (c) 2025 Siqi Chen), imported as
+published (SKILL.md frontmatter records version 4.0.0 and `license: MIT`).
+The upstream `LICENSE` file travels inside the skill directory. The copy was
+taken from a loose staging folder on juniper on 2026-11-25 and was not
+diffed byte-for-byte against upstream.
+
+## SDF ambient occlusion
+
+`coding/sdf-ambient-occlusion/SKILL.md` (the guidance text) was
+authored for this collection, distilled from Yusef28's public video
+*9 Ways to Make Ambient Occlusion* (youtube.com/watch?v=OZdgFDEg-Zs).
+`references/ao-collection.glsl` transcribes short AO routines shown in that
+video, originally published in Shadertoys by their respective authors
+(Shane, Inigo Quilez (iq), XT95, and others named in `references/frames/`);
+Shadertoy licensing varies by shader and was not individually verified.
+`references/frames/*.jpg` are screenshots from the video, kept as the
+transcription sources.
+
+## Make more fun
+
+`games/make-more-fun/` (the guidance text) was authored for
+this collection, distilled from Hirokazu Yasuhara's public talk
+*How to make a game "fun"* (Digital Dragons;
+youtube.com/watch?v=J-3avMBqJ9s), hosted by Brandon Sheffield.
+`references/transcript.md` reproduces YouTube's automatic captions
+verbatim, errors included, as the checking source;
+`references/yasuhara-method.md` records the corrected names (Caillois,
+Huizinga, limbic system) and flags every caption reading it could not
+settle. No other talk text is reproduced.
+
+## Foliage
+
+`games/foliage/` (the guidance text) was authored
+for this collection, distilled from Jobye Karmaker's public talk
+*Approaching Modular Vegetation in Games* (Digital Dragons;
+youtube.com/watch?v=NuBMKTFLBFE), on building Middle-earth: Shadow of
+War's vegetation solo. `references/transcript.md` reproduces YouTube's
+automatic captions verbatim, errors included, as the checking source;
+`references/karmaker-method.md` records the corrected names
+(SpeedTree, Monolith, Respawn) and flags every caption reading it
+could not settle. No slides, demos, or links from the talk are
+reproduced.
+
+## Real-time 3D game skills
+
+`games/3d-lookdev-loop/`, `games/realtime-3d-lighting/`,
+`games/procedural-3d-surfaces/`, `games/3d-model-pipeline/`,
+`games/3d-terrain-and-shores/`, and
+`games/realtime-foliage-impostors/` contain original instructions,
+scripts, and reference data authored for this collection. They adapt
+general outdoor-scene lookdev practice (phased build order, blind
+review, lighting calibration, texture analysis, terrain and vegetation
+checks) from offline rendering to real-time Raylib/Afterhours/glTF
+games. The guidance text, all Python checkers, the test suites, and
+the species reference data in
+`games/realtime-foliage-impostors/data/species_ref.json` were written
+from general 3D graphics, lighting, botany, and QA principles. No
+third-party text, code, data tables, or assets are reproduced.

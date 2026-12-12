@@ -1,8 +1,10 @@
 # The local overlay
 
-`skills/` is the tracked, portable, redistributable tree. The overlay is the
-untracked layer beside it, at `.local/skills/<slug>/`, for material that is
-worth keeping on a machine but must not be redistributed from this repo.
+The group folders at the repo top level (`agents/`, `coding/`, `design/`,
+`games/`, `principles/`, `verification/`, `video/`, `writing/`) are the
+tracked, portable, redistributable tree. The overlay is the untracked layer
+beside it, at `.local/skills/<slug>/`, for material that is worth keeping on
+a machine but must not be redistributed from this repo.
 
 This file is tracked. Its contents are not. That is deliberate: a backup story is
 only honest if the tracked tree admits what it is missing and says how to get it
@@ -15,7 +17,8 @@ whose licence does not permit redistribution.** Content that fails that rule is
 not deleted, because it is genuinely useful locally. It moves here.
 
 Content that passes stays tracked. That is why all 44 pstack skills are tracked
-in full (MIT), and why `ponytail-lazy-coding` is tracked (MIT derivative).
+in full (MIT), and why the six `coding/ponytail*` skills are tracked (MIT,
+vendored at a pinned upstream commit).
 
 ## What is in the overlay right now
 
@@ -39,7 +42,7 @@ both public:
 Each file quotes the passages the skill relies on, under headings matching the
 skill's sections, as unpunctuated transcriber output kept for checkability. To
 rebuild: pull the captions for each talk and excerpt the passages behind the
-claims in `skills/coding/value-oriented-programming/SKILL.md`.
+claims in `coding/value-oriented-programming/SKILL.md`.
 
 Losing them costs nothing but the ability to check a quotation. The tracked
 `SKILL.md` does not reference them and is complete on its own.
